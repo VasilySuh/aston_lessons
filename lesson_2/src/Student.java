@@ -1,25 +1,26 @@
 import java.util.List;
 
-final class Student {
-    private List bookList;
+public class Student {
     private String name;
     private int age;
+    private int course;
+    private List<Book> books;
 
-    public Student(String name, int age, List bookList){
+    public Student(String name, int age, int course, List<Book> books) {
         this.name = name;
         this.age = age;
-        this.bookList = bookList;
+        this.course = course;
+        this.books = books;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public int getCourse() { return course; }
+    public List<Book> getBooks() { return books; }
 
-    public int getAge() {
-        return age;
-    }
-
-    public List getBookList() {
-        return bookList;
+    @Override
+    public String toString() {
+        return String.format("Студент: %s, %d лет, курс %s (книг: %d)",
+                name, age, course, books.size());
     }
 }
